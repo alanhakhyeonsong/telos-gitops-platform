@@ -9,6 +9,7 @@
 | `apps/<app>/envs/<CLUSTER_ID>/values.yaml` | 환경별 values |
 | `apps/<app>/envs/<CLUSTER_ID>/values-image.yaml` | 이미지 digest. CI 게시 단계만 쓴다 |
 
-- 앱: `portal-api`, `portal-web` (소스 `telos-portal`, 앱마다 Jenkinsfile). 배포 대상은 Management 클러스터 `mgmt` 다.
+- 앱: `portal-api`, `portal-web` (소스 `telos-portal`, 앱마다 Jenkinsfile). 배포 대상은 Management 클러스터 `mgmt` 다. 로컬 프로필 주소는 `https://portal.telos.internal`.
+- 앱 네임스페이스·인가 정책 ConfigMap·비밀값 스토어·서명 검증은 `telos-gitops/clusters/mgmt/portal` 에 있다. 작업 규칙은 [CLAUDE.md](CLAUDE.md).
 - 바꾸는 방법은 PR 이다. Argo CD 는 이 저장소 main 을 읽는다.
 - Secret 값을 넣지 않는다. ExternalSecret 참조만 둔다.
