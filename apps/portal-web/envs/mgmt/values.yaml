@@ -1,2 +1,3 @@
-# Management (로컬 프로필). 환경별 값 없음
-{}
+# Management (로컬 프로필)
+route:
+  hostnames: [portal.telos.internal]

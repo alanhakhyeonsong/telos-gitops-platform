@@ -3,7 +3,9 @@ chart:
   version: 0.2.0
 autoDeploy: true
 environments:
+  # 두 프로필 id 를 함께 적는다. 플랫폼 ApplicationSet 이 자기 프로필 클러스터만 남긴다 (N6 계약 D1: local mgmt, nhncloud mgmt-kr1)
   - clusterId: mgmt
+  - clusterId: mgmt-kr1      # Management (nhncloud)
 owners:
   - platform
 source:

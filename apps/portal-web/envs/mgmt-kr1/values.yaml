@@ -1,0 +1,3 @@
+# Management mgmt-kr1 (nhncloud 프로필, 도메인 telos-srep.cloud)
+route:
+  hostnames: [portal.telos-srep.cloud]

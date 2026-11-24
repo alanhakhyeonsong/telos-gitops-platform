@@ -8,6 +8,6 @@ resources:
   limits: { memory: 128Mi }
 route:
   enabled: true
-  hostnames: [portal.telos.internal]
+  # hostnames 는 envs/<CLUSTER_ID>/values.yaml (portal.<도메인>)
   rules:
     - { path: / }

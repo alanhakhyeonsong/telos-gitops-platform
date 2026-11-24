@@ -1,0 +1,28 @@
+# Management mgmt-kr1 (nhncloud 프로필, 도메인 telos-srep.cloud). 도구 인증서가 Let's Encrypt(공인)라 프로필 CA 파일(TELOS_EXTRA_CA_FILE)을 두지 않는다.
+# JVM 기본 신뢰 저장소가 ISRG 루트를 신뢰한다
+env:
+  # 포털 배포 프로필 (telos-portal application-portal-mgmt-kr1.yml: Management mgmt-kr1, CI·런타임 대상 alpha-kr1)
+  SPRING_PROFILES_ACTIVE: portal-mgmt-kr1
+  # sso.<도메인>
+  TELOS_DOMAIN: telos-srep.cloud
+route:
+  hostnames: [portal.telos-srep.cloud]
+# 목록 전체 (공유 values.yaml 의 secrets.files 와 합쳐지지 않는다)
+secrets:
+  files:
+    - { name: spring.datasource.password, key: platform/portal/database, property: password }
+    - { name: spring.security.oauth2.client.registration.keycloak.client-secret, key: platform/portal/oidc, property: clientSecret }
+    - { name: telos.portal.delivery.ci-engine.client-id, key: platform/portal/ci-engine/read, property: clientId }
+    - { name: telos.portal.delivery.ci-engine.client-secret, key: platform/portal/ci-engine/read, property: clientSecret }
+    - { name: telos.portal.delivery.ci-engine-run.client-id, key: platform/portal/ci-engine/run, property: clientId }
+    - { name: telos.portal.delivery.ci-engine-run.client-secret, key: platform/portal/ci-engine/run, property: clientSecret }
+    - { name: telos.portal.delivery.gitops-cd.client-id, key: platform/portal/gitops-cd/read, property: clientId }
+    - { name: telos.portal.delivery.gitops-cd.client-secret, key: platform/portal/gitops-cd/read, property: clientSecret }
+    - { name: telos.portal.delivery.source-control.app-id, key: platform/portal/source-control, property: appId }
+    - { name: telos.portal.delivery.source-control.private-key, key: platform/portal/source-control, property: privateKey }
+    - { name: telos.portal.delivery.container-registry.username, key: platform/portal/container-registry/read, property: username }
+    - { name: telos.portal.delivery.container-registry.password, key: platform/portal/container-registry/read, property: password }
+    - { name: telos.portal.hooks.ci-engine-token, key: platform/portal/webhook/ci-engine, property: token }
+    - { name: telos.portal.hooks.gitops-cd-token, key: platform/portal/webhook/gitops-cd, property: token }
+    # 대상 클러스터 런타임 조회 kubeconfig (Ansible 이 alpha-kr1 포털 조회 SA 토큰으로 만든다)
+    - { name: runtime-kubeconfig-alpha-kr1, key: platform/portal/runtime/alpha-kr1, property: kubeconfig }
