@@ -1,0 +1,11 @@
+# 앱 메타데이터 (design.md §3.5.1, ADR 0014). 플랫폼 ApplicationSet 이 읽는다. 디렉토리 이름(portal-api)이 앱 이름이다.
+chart:
+  version: 0.2.0            # 표준 앱 차트 (config.existing 으로 인가 정책 ConfigMap 을 붙인다)
+autoDeploy: true            # main 빌드 성공 시 CI 게시 단계가 envs/mgmt/values-image.yaml 을 커밋한다
+environments:
+  - clusterId: mgmt         # Management (플랫폼 테넌트만, tenants/platform.yaml deploy.targetClusters)
+owners:
+  - platform
+source:
+  repo: git@github.com:alanhakhyeonsong/telos-portal.git
+  jenkinsfile: portal-app/Jenkinsfile   # 한 저장소 두 앱 (5-5 D3)

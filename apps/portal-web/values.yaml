@@ -1,0 +1,13 @@
+# portal-web (FE 정적 파일, nginx 비루트). /api 는 portal-api 라우트가 받는다
+workload:
+  type: service
+  replicas: 1
+containerPort: 8080
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 128Mi }
+route:
+  enabled: true
+  hostnames: [portal.telos.internal]
+  rules:
+    - { path: / }

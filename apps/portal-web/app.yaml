@@ -1,0 +1,11 @@
+# 앱 메타데이터 (design.md §3.5.1, ADR 0014). 디렉토리 이름(portal-web)이 앱 이름이다.
+chart:
+  version: 0.2.0
+autoDeploy: true
+environments:
+  - clusterId: mgmt
+owners:
+  - platform
+source:
+  repo: git@github.com:alanhakhyeonsong/telos-portal.git
+  jenkinsfile: frontend/Jenkinsfile

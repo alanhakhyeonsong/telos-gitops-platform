@@ -1,0 +1,48 @@
+# portal-api (BFF, design.md §3.11.5). 프로필 portal-mgmt (telos-portal portal-app/src/main/resources/application-portal-mgmt.yml)
+workload:
+  type: service
+  replicas: 1
+containerPort: 8080
+resources:
+  requests: { cpu: 250m, memory: 768Mi }
+  limits: { memory: 1536Mi }
+env:
+  SPRING_PROFILES_ACTIVE: portal-mgmt
+  # 프로필 CA (sso.<도메인> 신뢰). envs/<CLUSTER_ID>/values.yaml 의 config.files ca.crt
+  TELOS_EXTRA_CA_FILE: /config/ca.crt
+config:
+  # 인가 정책 (원본 telos-gitops iam/, ConfigMap 은 telos-gitops clusters/mgmt/portal 이 만든다). 포털이 30초마다 다시 읽는다
+  existing:
+    - { name: telos-portal-policy, mountPath: /policy }
+# 포털 자기 자격 증명 (OpenBao kv/platform/portal/*, 스토어 openbao-portal). 파일 이름이 Spring 속성 이름이다(configtree /secrets)
+secrets:
+  secretStoreRef: { kind: ClusterSecretStore, name: openbao-portal }
+  files:
+    - { name: spring.datasource.password, key: platform/portal/database, property: password }
+    - { name: spring.security.oauth2.client.registration.keycloak.client-secret, key: platform/portal/oidc, property: clientSecret }
+    - { name: telos.portal.delivery.ci-engine.client-id, key: platform/portal/ci-engine/read, property: clientId }
+    - { name: telos.portal.delivery.ci-engine.client-secret, key: platform/portal/ci-engine/read, property: clientSecret }
+    - { name: telos.portal.delivery.ci-engine-run.client-id, key: platform/portal/ci-engine/run, property: clientId }
+    - { name: telos.portal.delivery.ci-engine-run.client-secret, key: platform/portal/ci-engine/run, property: clientSecret }
+    - { name: telos.portal.delivery.gitops-cd.client-id, key: platform/portal/gitops-cd/read, property: clientId }
+    - { name: telos.portal.delivery.gitops-cd.client-secret, key: platform/portal/gitops-cd/read, property: clientSecret }
+    - { name: telos.portal.delivery.source-control.app-id, key: platform/portal/source-control, property: appId }
+    - { name: telos.portal.delivery.source-control.private-key, key: platform/portal/source-control, property: privateKey }
+    - { name: telos.portal.delivery.container-registry.username, key: platform/portal/container-registry/read, property: username }
+    - { name: telos.portal.delivery.container-registry.password, key: platform/portal/container-registry/read, property: password }
+    - { name: telos.portal.hooks.ci-engine-token, key: platform/portal/webhook/ci-engine, property: token }
+    - { name: telos.portal.hooks.gitops-cd-token, key: platform/portal/webhook/gitops-cd, property: token }
+    # 대상 클러스터 런타임 조회 kubeconfig (Ansible 이 alpha 포털 조회 SA 토큰으로 만든다)
+    - { name: runtime-kubeconfig-alpha, key: platform/portal/runtime/alpha, property: kubeconfig }
+# 같은 호스트의 경로 분기 (design.md §3.11.5): /api·로그인·로그아웃은 portal-api, 나머지는 portal-web
+route:
+  enabled: true
+  hostnames: [portal.telos.internal]
+  rules:
+    - { path: /api }
+    - { path: /oauth2 }
+    - { path: /login }
+    - { path: /logout }
+  # 로그 SSE 는 최대 15분이다 (빌드·Pod 로그 상한)
+  timeouts:
+    request: 20m
