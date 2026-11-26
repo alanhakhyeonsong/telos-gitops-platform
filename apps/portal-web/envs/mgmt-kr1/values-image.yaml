@@ -1,9 +1,9 @@
 # 게시·승격 단계만 쓴다 (design.md §4.4.1, ADR 0013). 사람이 고치지 않는다.
 image:
   repository: harbor.telos-srep.cloud/platform/portal-web
-  tag: mgmt-kr1-main-20261126021132
-  digest: sha256:096f3d3fcf882891266e9c30461215adc529c4c78ed077a7ad7c30680f485597
+  tag: mgmt-kr1-main-20261126091434
+  digest: sha256:1f865023d5a5e7cf9f7f90eac442cb541095302be81224f78584ba31a2d96911
 trace:
   sourceSha: 64a275f78e659131d89e66477de0617eb87cb053
-  buildTag: main-20261126021002-64a275f
+  buildTag: main-20261126091304-64a275f
   buildId: "jenkins-platform-portal-web-main-1"
