@@ -7,6 +7,10 @@ env:
   TELOS_DOMAIN: telos-srep.cloud
 route:
   hostnames: [portal.telos-srep.cloud]
+# Management 자신의 런타임 조회(platform 앱 네임스페이스 읽기)는 Pod 서비스 계정으로 한다 (백로그 4.3).
+# 권한은 telos-gitops clusters/mgmt-kr1/portal/manifests/runtime-read.yaml 의 Role 뿐이다
+serviceAccount:
+  automountToken: true
 # 목록 전체 (공유 values.yaml 의 secrets.files 와 합쳐지지 않는다)
 secrets:
   files:
