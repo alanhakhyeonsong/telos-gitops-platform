@@ -1,6 +1,6 @@
 # 앱 메타데이터 (design.md §3.5.1, ADR 0014). 플랫폼 ApplicationSet 이 읽는다. 디렉토리 이름(portal-api)이 앱 이름이다.
 chart:
-  version: 0.2.0            # 표준 앱 차트 (config.existing 으로 인가 정책 ConfigMap 을 붙인다)
+  version: 0.4.0            # 표준 앱 차트 (config.existing 으로 인가 정책 ConfigMap, projectedTokens 로 프로비저너 호출 토큰을 붙인다)
 autoDeploy: true            # main 빌드 성공 시 CI 게시 단계가 envs/<배포 환경>/values-image.yaml 을 커밋한다 (local mgmt, nhncloud mgmt-kr1)
 environments:
   # 두 프로필 id 를 함께 적는다. 플랫폼 ApplicationSet 이 자기 프로필 클러스터만 남긴다 (N6 계약 D1: local mgmt, nhncloud mgmt-kr1)
