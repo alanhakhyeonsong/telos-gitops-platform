@@ -1,0 +1,5 @@
+# Management mgmt-kr1 (nhncloud 프로필). 도구 인증서가 Let's Encrypt(공인)라 JVM 기본 신뢰 저장소로 검증한다
+env:
+  # 클러스터 안 프로비저너 프로필 (telos-portal application-provisioner-deploy-mgmt-kr1.yml). provisioner-deploy·provisioner·provisioner-nhncloud 를 묶는다.
+  # 로컬 전용 값(AppRole 래핑 파일, 로컬 kubeconfig, TELOS_STATE_DIR)은 쓰지 않는다
+  SPRING_PROFILES_ACTIVE: provisioner-deploy-mgmt-kr1
