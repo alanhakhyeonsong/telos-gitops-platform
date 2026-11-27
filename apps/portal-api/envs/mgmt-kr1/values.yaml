@@ -28,5 +28,7 @@ secrets:
     - { name: telos.portal.delivery.container-registry.password, key: platform/portal/container-registry/read, property: password }
     - { name: telos.portal.hooks.ci-engine-token, key: platform/portal/webhook/ci-engine, property: token }
     - { name: telos.portal.hooks.gitops-cd-token, key: platform/portal/webhook/gitops-cd, property: token }
+    # Alertmanager 알림 수신 (계획 portal-observe-mgmt-delivery B3)
+    - { name: telos.portal.hooks.alerting-token, key: platform/portal/webhook/alerting, property: token }
     # 대상 클러스터 런타임 조회 kubeconfig (Ansible 이 alpha-kr1 포털 조회 SA 토큰으로 만든다)
     - { name: runtime-kubeconfig-alpha-kr1, key: platform/portal/runtime/alpha-kr1, property: kubeconfig }
