@@ -5,6 +5,8 @@ env:
   SPRING_PROFILES_ACTIVE: portal-mgmt-kr1
   # sso.<도메인>
   TELOS_DOMAIN: telos-srep.cloud
+  # 클러스터 안 프로비저너 원격 어댑터 (계획 provisioner-in-cluster A3, ADR 0033). 이 줄을 지우면 즉시 503 PROVISIONER_DISABLED 로 돌아간다
+  TELOS_PORTAL_PROVISIONER_REMOTEURL: http://portal-provisioner.app-platform-portal-provisioner.svc.cluster.local:80
 route:
   hostnames: [portal.telos-srep.cloud]
 # Management 자신의 런타임 조회(platform 앱 네임스페이스 읽기)는 Pod 서비스 계정으로 한다 (백로그 4.3).
