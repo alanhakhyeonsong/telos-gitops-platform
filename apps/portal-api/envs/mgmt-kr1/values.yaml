@@ -11,6 +11,10 @@ route:
 # 권한은 telos-gitops clusters/mgmt-kr1/portal/manifests/runtime-read.yaml 의 Role 뿐이다
 serviceAccount:
   automountToken: true
+  # 클러스터 안 프로비저너 내부 API 호출 인증 (계획 provisioner-in-cluster PI-D4). 프로비저너가 TokenReview 로 주체 portal-api 만 받는다.
+  # 이 토큰만으로는 아무 일도 하지 않는다: 프로비저너만 audience telos-provisioner 를 받고, 호출은 telos.portal.provisioner.remote-url 이 있을 때만 한다(A3)
+  projectedTokens:
+    - { audience: telos-provisioner, mountPath: /var/run/secrets/telos/provisioner, expirationSeconds: 600 }
 # 목록 전체 (공유 values.yaml 의 secrets.files 와 합쳐지지 않는다)
 secrets:
   files:

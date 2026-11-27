@@ -1,6 +1,6 @@
 # CLAUDE.md: telos-gitops-platform 작업 규칙
 
-테넌트 `platform` 의 앱 배포 값 저장소다. 지금 앱은 Telos 포털(`portal-api`, `portal-web`)뿐이다. Argo CD 가 main 을 읽어 Management(`mgmt`)에 자동 동기화하므로, **main 에 push 하면 바로 포털이 바뀐다.** 설계 원본은 `telos-platform/docs/design.md` §3.5, §3.11.5, §4.4 와 ADR 0012·0013·0014, 5-5 결정 D3·D4 다.
+테넌트 `platform` 의 앱 배포 값 저장소다. 지금 앱은 Telos 포털(`portal-api`, `portal-web`)과 클러스터 안 프로비저너(`portal-provisioner`, portal-api 와 같은 이미지)다. Argo CD 가 main 을 읽어 Management(`mgmt`)에 자동 동기화하므로, **main 에 push 하면 바로 포털이 바뀐다.** 설계 원본은 `telos-platform/docs/design.md` §3.5, §3.11.5, §4.4 와 ADR 0012·0013·0014, 5-5 결정 D3·D4 다.
 
 ## 규칙
 
