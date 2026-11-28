@@ -1,0 +1,12 @@
+# 앱 메타데이터 (design.md §3.5.1, ADR 0014). DNS-01 솔버의 빌드 전용 앱 (ADR 0025, 계획 infra-solver-backup-drift S).
+# 프로비저너가 Jenkins Job platform/cert-manager-webhook-dnsplus 와 소스 저장소(telos-platform) 읽기 deploy key 를 만든다.
+# environments 가 비어 있어 ApplicationSet 은 Application 을, 프로비저너는 앱 네임스페이스를 만들지 않는다.
+# 배포는 telos-gitops clusters/<Management>/cert-manager-webhook-dnsplus 가 한다 (APIService, kube-system RoleBinding 이 있어 표준 앱 차트로 배포할 수 없다).
+# 이미지는 파이프라인 Mirror 단계가 GHCR 로 복사한 digest 를 운영자가 그 values 에 커밋한다. 그래서 chart·values 파일이 없다
+autoDeploy: false           # CI 게시 단계가 values-image.yaml 을 쓰지 않는다
+environments: []
+owners:
+  - platform
+source:
+  repo: git@github.com:alanhakhyeonsong/telos-platform.git
+  jenkinsfile: cert-manager-webhook-dnsplus/Jenkinsfile
