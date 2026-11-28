@@ -4,7 +4,7 @@
 
 ## 규칙
 
-- 앱은 `apps/<app>/` 디렉토리 하나다. 네임스페이스는 `app-platform-<app>` 이고, 사용자 테넌트와 달리 프로비저너가 아니라 `telos-gitops/clusters/mgmt/portal` 이 만든다(라벨 purpose `portal`, restricted PSS, 쿼터, NetworkPolicy, pull robot). 새 앱을 넣으면 그 파일에도 네임스페이스를 더하고, 스토어 `openbao-portal` 의 조건(`clusters/mgmt/external-secrets`)에 네임스페이스를 더한다.
+- 앱은 `apps/<app>/` 디렉토리 하나다. 네임스페이스는 `app-platform-<app>` 이고, 사용자 테넌트와 달리 프로비저너가 아니라 `telos-gitops/clusters/mgmt/portal` 이 만든다(라벨 purpose `portal`, restricted PSS, 쿼터, NetworkPolicy, pull robot). 새 앱을 넣으면 그 파일에도 네임스페이스를 더하고, 스토어 `openbao-portal` 의 조건(`clusters/mgmt/external-secrets`)에 네임스페이스를 더한다. 예외: 빌드 전용 앱(`environments: []`, 지금은 `cert-manager-webhook-dnsplus`)은 배포가 없어 네임스페이스·values 를 두지 않는다.
 - 배포 대상은 Management 다. local 프로필 `mgmt`, nhncloud 프로필 `mgmt-kr1` (`telos-gitops/tenants/platform.yaml` 의 `deploy.targetClusters`, `app.yaml` 에 둘 다 적고 ApplicationSet 이 자기 프로필 것만 남긴다). 사용자 테넌트는 Management 를 쓸 수 없다.
 - 프로필별 값(호스트 `portal.<도메인>`, 프로필 CA `TELOS_EXTRA_CA_FILE`, 런타임 조회 kubeconfig 가 든 `secrets.files` 목록 전체)은 `envs/<CLUSTER_ID>/values.yaml` 에 둔다. `secrets.files` 는 목록이라 공유 values 와 합쳐지지 않는다.
 - 소스는 `telos-portal` 하나에서 앱 둘을 빌드한다. `app.yaml` 의 `source.jenkinsfile` 이 앱마다 다르다(`portal-app/Jenkinsfile`, `frontend/Jenkinsfile`). 프로비저너가 Jenkins Job `platform/<app>` 에 이 경로를 건다.
