@@ -31,3 +31,7 @@
 - `values-image.yaml` 은 사람이 고치지 않는다.
 - Secret 값을 넣지 않는다. ExternalSecret 참조만 둔다.
 - 작업 규칙은 [CLAUDE.md](CLAUDE.md).
+
+## 라이선스
+
+[Apache License 2.0](LICENSE). Copyright 2026 HakHyeon Song.
