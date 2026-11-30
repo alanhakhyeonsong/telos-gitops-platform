@@ -28,6 +28,9 @@ secrets:
     - { name: telos.portal.delivery.ci-engine-run.client-secret, key: platform/portal/ci-engine/run, property: clientSecret }
     - { name: telos.portal.delivery.gitops-cd.client-id, key: platform/portal/gitops-cd/read, property: clientId }
     - { name: telos.portal.delivery.gitops-cd.client-secret, key: platform/portal/gitops-cd/read, property: clientSecret }
+    # 점진 배포 진행·전환·중단 (ADR 0035). Argo CD 역할 telos-portal-action: Rollout resume·promote-full·abort, tenant-*/* 만
+    - { name: telos.portal.delivery.gitops-cd-action.client-id, key: platform/portal/gitops-cd/action, property: clientId }
+    - { name: telos.portal.delivery.gitops-cd-action.client-secret, key: platform/portal/gitops-cd/action, property: clientSecret }
     - { name: telos.portal.delivery.source-control.app-id, key: platform/portal/source-control, property: appId }
     - { name: telos.portal.delivery.source-control.private-key, key: platform/portal/source-control, property: privateKey }
     - { name: telos.portal.delivery.container-registry.username, key: platform/portal/container-registry/read, property: username }
