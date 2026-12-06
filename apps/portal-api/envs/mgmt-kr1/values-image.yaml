@@ -1,9 +1,9 @@
 # 게시·승격 단계만 쓴다 (design.md §4.4.1, ADR 0013). 사람이 고치지 않는다.
 image:
   repository: harbor.telos-srep.cloud/platform/portal-api
-  tag: mgmt-kr1-main-20261206082251
-  digest: sha256:f7d679b65cb67a565ba589ccdd8919e6c8027a191433449b13b74a957ffed8a6
+  tag: mgmt-kr1-main-20261206124510
+  digest: sha256:5241f563b169c2c92478efde8b8cf12a967c9af4e9b53a061692415edfdbd0e8
 trace:
-  sourceSha: 921043e33229d328617c53a7b859a377cb66db3f
-  buildTag: main-20261206081725-921043e
-  buildId: "jenkins-platform-portal-api-main-6"
+  sourceSha: ab98bbd8a6fe3d16985bb47c9fcfc6b894febbad
+  buildTag: main-20261206123940-ab98bbd
+  buildId: "jenkins-platform-portal-api-main-7"
